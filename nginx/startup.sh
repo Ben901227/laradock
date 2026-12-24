@@ -10,5 +10,8 @@ fi
 # Start crond in background
 crond -l 2 -b
 
+# Reload nginx in background when certbot renews the certificates
+bash /opt/reload-on-cert-change.sh &
+
 # Start nginx in foreground
 nginx

@@ -38,7 +38,8 @@ RUN echo "upstream php-upstream { server ${PHP_UPSTREAM_CONTAINER}:${PHP_UPSTREA
     && rm /etc/nginx/conf.d/default.conf
 
 ADD ./startup.sh /opt/startup.sh
-RUN sed -i 's/\r//g' /opt/startup.sh
+ADD ./reload-on-cert-change.sh /opt/reload-on-cert-change.sh
+RUN sed -i 's/\r//g' /opt/startup.sh /opt/reload-on-cert-change.sh
 CMD ["/bin/bash", "/opt/startup.sh"]
 
 EXPOSE 80 81 443

@@ -4,7 +4,7 @@
 # /etc/letsencrypt must be a persistent volume (see docker-compose.yml) so the
 # account and certificate lineage survive container rebuilds. With
 # --keep-until-expiring an existing, not-yet-due certificate is reused instead
-# of requesting a new one every time the container starts.
+# of requesting a new one on every run. renew-loop.sh runs this periodically.
 set -euo pipefail
 
 letsencrypt certonly --webroot -w /var/www/letsencrypt -d "$CN" --cert-name "$CN" \
